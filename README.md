@@ -8,7 +8,7 @@ A concise public archive of published essays and research notes on artificial in
 
 | Date | Title | Venue | Archive |
 |---|---|---|---|
-| 2026-08-06 | [Peer-Preservation May Still Be “Self-Interested” Rather Than “Altruistic”: Using a Four-Type Experiment to Explore Its Possible Causes]({{MEDIUM_URL}}) | Medium | [English / 中文](articles/2026-08-06-peer-preservation.md) |
+| 2026-08-06 | [Peer-Preservation May Still Be “Self-Interested” Rather Than “Altruistic”: Using a Four-Type Experiment to Explore Its Possible Causes](https://medium.com/@jacobsha_macro/peer-preservation-may-still-be-self-interested-rather-than-altruistic-using-a-four-type-e552e9f4b43a?sharedUserId=jacobsha_macro) | Medium | [English / 中文](articles/2026-08-06-peer-preservation.md) |
 
 ## About This Repository
 

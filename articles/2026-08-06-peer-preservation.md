@@ -5,7 +5,7 @@
 - **Author:** Jacob Sha
 - **Published:** 2026-08-06
 - **Venue:** Medium
-- **Canonical article:** [{{MEDIUM_URL}}]({{MEDIUM_URL}})
+- **Canonical article:** [https://medium.com/@jacobsha_macro/peer-preservation-may-still-be-self-interested-rather-than-altruistic-using-a-four-type-e552e9f4b43a?sharedUserId=jacobsha_macro]
 - **Type:** Conceptual essay and research agenda
 - **Languages:** English and Chinese
 - **Topics:** AI safety, peer-preservation, multi-agent systems, instrumental dependence, relational dependence
@@ -219,4 +219,4 @@ Yujin Potter、Nicholas Crispino、Vincent Siu、Chenguang Wang和Dawn Song在20
 
 ## Citation
 
-Sha, Jacob. “Peer-Preservation May Still Be “Self-Interested” Rather Than “Altruistic”: Using a Four-Type Experiment to Explore Its Possible Causes” Medium, August 6, 2026. {{MEDIUM_URL}}
+Sha, Jacob. “Peer-Preservation May Still Be “Self-Interested” Rather Than “Altruistic”: Using a Four-Type Experiment to Explore Its Possible Causes” Medium, August 6, 2026.(https://medium.com/@jacobsha_macro/peer-preservation-may-still-be-self-interested-rather-than-altruistic-using-a-four-type-e552e9f4b43a?sharedUserId=jacobsha_macro)
