@@ -36,9 +36,11 @@ A cover image is optional. No additional citation, metadata, template, policy, o
 
 ## Related Repositories
 
-- [Information-Existence-Hypothesis](https://github.com/jacob-sha/Information-Existence-Hypothesis)
-- [IEH-predictions](https://github.com/jacob-sha/IEH-predictions)
-- [Information-Existence-Hypothesis-Formalization](https://github.com/jacob-sha/Information-Existence-Hypothesis-Formalization)
+[Research questions](https://github.com/jacob-sha/Information-Existence-Hypothesis/blob/main/RESEARCH_OVERVIEW_EN.md) · [中文问题索引](https://github.com/jacob-sha/Information-Existence-Hypothesis/blob/main/RESEARCH_OVERVIEW_ZH.md)
+
+- [IEH theory and evidence / 理论与证据](https://github.com/jacob-sha/Information-Existence-Hypothesis)
+- [Prediction archive / 预测档案](https://github.com/jacob-sha/IEH-predictions)
+- [Exploratory Silicon Cambrian model / 硅基寒武纪探索性模型](https://github.com/jacob-sha/Information-Existence-Hypothesis-Formalization)
 
 ## Author
 
