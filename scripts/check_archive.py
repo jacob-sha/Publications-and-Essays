@@ -1,10 +1,13 @@
 """Build the reading list from reviewed, explicitly public records. No network."""
 import argparse
+import hashlib
+import html
 import json
 import re
+import unicodedata
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- works:start -->", "<!-- works:end -->"
@@ -15,8 +18,52 @@ def require(ok, message):
         raise ValueError(message)
 
 
+# Fingerprints keep private workspace names out of this public file.
+# Match variants in URLs, paths and prose, including encoded separators.
+PRIVATE = {
+    14: "f4266d1c44b94fbed552d67c49650b4d23fbb334d24c744b782f3cd3a910a80d",
+    20: "b1ae247f7e2273d14ab294d6e3478418605dd3b73756eac7d36e83af9b6cd107",
+}
+PRIVATE_MARKERS = re.compile(
+    r"file:/|[a-z]:\\|@gmail\.com|medium\.com/(?:me/|p/[^/]+/edit)|friends_link|"
+    r"[?&](?:sk|token)=|mail\.google\.com|github_pat_|-----BEGIN .*PRIVATE KEY",
+    re.I,
+)
+
+
+def public_text(text, *, check_markers=True):
+    for _ in range(4):
+        decoded = unicodedata.normalize("NFKC", html.unescape(unquote(text)))
+        if decoded == text:
+            break
+        text = decoded
+    if check_markers and PRIVATE_MARKERS.search(text):
+        return False
+    compact = re.sub("[^a-z0-9]", "", text.casefold())
+    for hit in re.finditer("ieh", compact):
+        for length, fingerprint in PRIVATE.items():
+            candidate = compact[hit.start():hit.start() + length]
+            if hashlib.sha256(candidate.encode()).hexdigest() == fingerprint:
+                return False
+    return True
+
+
 def review(root=ROOT):
+    for item in root.rglob("*"):
+        rel = item.relative_to(root)
+        if rel.parts[0] == ".git":
+            continue
+        require(not item.is_symlink() and item.resolve() == item.absolute(), "Linked archive path")
+        require(public_text(rel.as_posix()), "Private material in path")
+        if item.is_file() and (item.suffix.lower() in {".md", ".json", ".py"} or
+                               rel.as_posix() in {"LICENSE", ".gitattributes", ".gitignore"}):
+            # The scanner itself contains literal markers, but never workspace names.
+            scanner = rel.as_posix() == "scripts/check_archive.py"
+            require(public_text(item.read_text("utf8"), check_markers=not scanner),
+                    "Review private material " + str(rel))
+
     catalog = json.loads((root / "catalog.json").read_text("utf8"))
+    require(public_text(json.dumps(catalog, ensure_ascii=False)), "Review private material in decoded catalog")
     require(catalog["author"] == "Jacob Sha" and catalog["orcid"] == "https://orcid.org/0009-0002-0142-2048", "Attribution")
     rows = catalog["works"]
     paths, links, ids, assets = set(), set(), set(), set()
@@ -61,20 +108,21 @@ def review(root=ROOT):
         require(not p.is_symlink(), "Linked path " + str(rel))
         if p.is_file():
             require(rel.as_posix() in allowed, "Unreviewed file " + str(rel))
-            if p.suffix in {".md", ".json"}:
-                require(not re.search(r"(?i)file:/|[a-z]:\\|@gmail\.com|medium\.com/(?:me/|p/[^/]+/edit)|friends_link|[?&](?:sk|token)=|IEH-submissions|mail\.google\.com|github_pat_|-----BEGIN .*PRIVATE KEY", p.read_text("utf8")), "Review private material " + str(rel))
     require(all((root / p).is_file() for p in assets), "Missing image")
-    return "\n".join(listing)
+    result = "\n".join(listing)
+    require(public_text(result), "Review generated table")
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update only the marked table rows")
     args = parser.parse_args()
+    listing = review()
     page = ROOT / "README.md"
     text = page.read_text("utf8")
     require(text.count(START) == text.count(END) == 1 and text.index(START) < text.index(END), "Table markers")
-    table = "| Date 日期 | Published editions 发表版本 | Venue 平台 | Archive 归档 |\n|---|---|---|---|\n" + review()
+    table = "| Date 日期 | Published editions 发表版本 | Venue 平台 | Archive 归档 |\n|---|---|---|---|\n" + listing
     updated = text.split(START)[0] + START + "\n\n" + table + "\n\n" + END + text.split(END)[1]
     if updated != text and args.write:
         page.write_text(updated, "utf8")
