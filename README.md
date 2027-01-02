@@ -4,6 +4,10 @@ Jacob Sha’s public essays on artificial intelligence, life and human survival.
 
 这里收录 Jacob Sha 已公开发表的文章。初次了解信息存在性假说（IEH），可从[出版导读](articles/2027-01-01-death-and-freedom.md#中文)读起。关心人类如何与硅基智慧共存，可读[《硅基时代的“阿米什人”》](articles/2027-01-01-amish-of-the-silicon-age.md#中文)。
 
+文章按发表日期归档。v1.1 文章保留当时的观点，现行理论见原著 v2.0。 [Jacob Sha 原著 · IEH v2.0 与历史版本](https://github.com/jacob-sha/Information-Existence-Hypothesis/blob/main/ANNOUNCEMENT.md)
+
+Essays are archived by publication date. The v1.1 essay reflects its time. See the v2.0 book for the current theory. [Jacob Sha’s IEH v2.0 and earlier editions](https://github.com/jacob-sha/Information-Existence-Hypothesis/blob/main/ANNOUNCEMENT.md)
+
 ### Explore by question · 按问题阅读
 
 - [Why might one AI protect another?](articles/2026-08-06-peer-preservation.md#full-english-text) · [AI 为什么会保护同伴？](articles/2026-08-06-peer-preservation.md#中文全文)
